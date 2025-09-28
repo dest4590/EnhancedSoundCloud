@@ -1,0 +1,320 @@
+:root {
+    --50: #e9ecef;
+    --200: #c7cbce;
+    --400: #9ea3a6;
+    --600: #727579;
+    --800: #2b2d2f;
+    --950: #0f1112;
+    --rgba: rgba(43, 45, 47, 0.6);
+    --rgba2: rgba(0, 0, 0, 0.7);
+    --uifont: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --boxshadow600: rgba(15, 15, 15, 0.8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    &::selection {
+        background-color: var(--200);
+        color: var(--950);
+    }
+}
+
+body {
+    font-family: var(--uifont);
+}
+
+input {
+    outline: none;
+    border: none;
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#view {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+#view #webview {
+    width: 100%;
+    height: 100%;
+}
+
+.mousectx {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    visibility: visible;
+    opacity: 1;
+    transition:
+        0.25s ease-in-out opacity,
+        0.25s ease-in-out visibility;
+    background-color: var(--rgba2);
+}
+.mousectx li {
+    display: flex;
+    font-size: 16px;
+    font-weight: 700;
+    align-items: center;
+    justify-content: flex-start;
+    height: 35px;
+    width: 100%;
+    color: var(--50);
+    gap: 10px;
+    transition: all 0.25s cubic-bezier(0.075, 0.82, 0.165, 1);
+    cursor: pointer;
+}
+.mousectx li .icon {
+    margin-left: 5px;
+    width: 20px;
+    height: 20px;
+}
+.mousectx li .icon svg {
+    fill: var(--50);
+    width: 100%;
+    height: 100%;
+}
+.mousectx li:hover {
+    scale: 1.05;
+    background-color: var(--950);
+    color: var(--50);
+    border: solid 1px var(--600);
+}
+
+.fademctx {
+    animation: fadeOut 0.25s ease-in-out forwards;
+}
+
+#gotourlslide {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    visibility: visible;
+    opacity: 1;
+}
+#gotourlslide .opendiv {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60%;
+    min-width: 800px;
+    height: 200px;
+    background: var(--200);
+    flex-direction: column;
+    border-radius: 25px;
+    gap: 35px;
+}
+#gotourlslide .opendiv .urlbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 15px;
+}
+#gotourlslide .opendiv input {
+    outline: none;
+    border: solid 2px var(--950);
+    border-radius: 10px;
+    background: var(--50);
+    color: var(--950);
+    width: 75%;
+    height: 40px;
+    font-size: 20px;
+    padding: 5px;
+    transition: all 0.25s ease-in-out;
+    &:hover {
+        border-radius: 0px;
+        background: var(--800);
+        color: var(--200);
+    }
+    &:focus {
+        background: var(--800);
+        color: var(--200);
+        border-radius: 0px;
+    }
+}
+
+#gotourlslide .opendiv button {
+    outline: none;
+    border: solid 2px var(--950);
+    border-radius: 10px;
+    background: var(--50);
+    color: var(--950);
+    width: 80px;
+    height: 40px;
+    font-size: 20px;
+    font-weight: 700;
+    transition: all 0.25s ease-in-out;
+    &:hover {
+        border-radius: 0px;
+        background: var(--800);
+        color: var(--200);
+    }
+}
+#gotourlslide .opendiv span {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--950);
+}
+
+#gotourlslide .closediv {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    backdrop-filter: blur(10px);
+}
+
+.gotourlfade {
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+#loadingscreen {
+    background-color: rgba(0, 0, 0, 0.95);
+    z-index: 1000;
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 18px;
+    visibility: visible;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+#loadingscreen .load-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 28px 36px;
+    border-radius: 14px;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.03),
+        rgba(255, 255, 255, 0.01)
+    );
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.6),
+        0 2px 6px rgba(0, 0, 0, 0.5);
+    min-width: 320px;
+    max-width: 700px;
+}
+
+#loadingscreen .icon {
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+#loadingscreen .icon img {
+    width: 88%;
+    height: 88%;
+    object-fit: contain;
+}
+
+#loadingscreen .row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 18px;
+    width: 100%;
+}
+
+#loadingscreen h3,
+#loadingscreen h5,
+#loadingscreen span {
+    color: rgba(255, 255, 255, 0.95);
+    text-align: center;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+#loadingscreen h3 {
+    font-size: 30px;
+    font-weight: 700;
+}
+#loadingscreen h5 {
+    font-size: 18px;
+    font-weight: 500;
+}
+#loadingscreen span {
+    font-size: 16px;
+}
+
+#loadingscreen button {
+    outline: none;
+    border: 0;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px 16px;
+    cursor: pointer;
+    color: var(--50);
+    background-color: var(--950);
+}
+
+#loadingscreen .row .linkicon {
+    width: 44px;
+    height: 44px;
+    display: inline-grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+}
+#loadingscreen .row .linkicon svg {
+    fill: rgba(255, 255, 255, 0.95);
+    width: 84%;
+    height: 84%;
+    transition:
+        transform 220ms ease,
+        opacity 200ms ease;
+}
+#loadingscreen .row .linkicon:hover svg {
+    transform: scale(1.08);
+    opacity: 0.98;
+}
+
+.fadels {
+    animation: fadeOut 0.45s ease-in-out forwards;
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
